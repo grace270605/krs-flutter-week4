@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'krs_screen.dart';
 import 'profile_screen.dart';
-
+import 'signup_screen.dart';
 class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,9 @@ class DashboardScreen extends StatelessWidget {
                 );
               },
             ),
+
             SizedBox(height: 20),
+
             ElevatedButton(
               child: Text("Open Profile"),
               onPressed: () {
@@ -30,6 +32,8 @@ class DashboardScreen extends StatelessWidget {
                 );
               },
             ),
+
+            SizedBox(height: 20),
           ],
         ),
       ),

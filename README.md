@@ -16,52 +16,42 @@ For help getting started with Flutter development, view the
 samples, guidance on mobile development, and a full API reference.
 
 
-1. Why does every Flutter screen typically use a Scaffold?
-Because Scaffold instantly provides the basic structure of Material Design, such as the AppBar,
-Body, and FloatingActionButton. Without Scaffold, the display would be messy.
-2. Why does every Flutter screen typically use Scaffold? 
-Scaffold instantly creates the basic structures of Material Design, such as the 
-AppBar, Body, and FloatingActionButton.
-3. Are these two MaterialPageRoute implementations equivalent? Why? 
-Yes, they are equivalent because they are functionally the same.
-(context) => Screen() is the full form, while (_) => Screen() uses an underscore.
-If the context variable is not used within the function.
-4. When should a screen use a StatefulWidget instead of a StatelessWidget? 
-This is when the screen contains data that can change dynamically 
-while the application is running, such as text input.
+PART C1
+1. Why can’t StatelessWidget use setState()?
+= The reason why StatelessWidget cannot be used by setState is because statelessWidget has an immutable nature while setState has a mutable nature where data that has changed can be saved.
+2. What happens if setState() is removed from the button?
+= If setState() is deleted, the data will change but the appearance will not change and will remain the same.
+3. Why is KrsDetailScreen better as StatelessWidget?
+= Because KrsDetailScreen only displays where the data does not change and StatelessWidget is sufficient to use.
+4. What kind of data should NOT be stored as state?
+= Data that cannot affect changes to the UI.
 
+PART C2
+    setState()) {
+        selectedCredits = selectedCredits + “3”;
+        });
 
-1. Error:
-Flutter requires KrsScreen as a class reference, not an instantiated widget.
+Identify the error: An error occurs because “3” in the code is a String not an int, it should be an int 3
 
-2. Why it happens:
-There is no call to the class constructor, and Flutter and the builder expect
-a function that returns a widget object, not the class type itself.
+Fix the code:
+    setState()) {
+    selectedCredits = selectedCredits + 3;
+    });
+Explain why the error occurred: because the data type must be integer because it cannot operate on strings and integers.
 
-3. Fix: Add parentheses () after KrsScreen to call its constructor.
+PART C3
+1. Why validation is needed?
+= Because validation will ensure that the KRS data matches the existing one to prevent negative amounts.
+2. How state protects UI consistency?
+= State maintains the UI in a way that the UI will display new data where the data has been validated and prevent incorrect displays.
 
+Reflection
+1. What confused me this week
+= I still have trouble using setState() correctly, as when I select the elective course, there is no change in its appearance.
+2. How state changed UI behavior
+= Data stored in state and there is a change setState() will be called to rebuild the UI.
+3. Errors I faced and solutions
+= The problem I faced when creating this code was when I wanted to save course data where when I selected another course the previous course would be lost and not saved. The solution was when I created the course data I used a list where to store several courses at once. In addition, the problem that occurred when the course had been selected the course did not appear the changes were not displayed so I used setState() to be able to display the changed courses.
+4. Differences between Stateful and Stateless
+= Stateful data can change and when the data changes the UI can also be rebuilt using setState() while stateless data cannot be changed because it is immutable and the appearance will not change.
 
-
-1. Why did you choose these widgets?
-Icon (Icons.person): Used for the profile photo so users can see that this is the profile screen.
-Text (Student Name & ID): This is a data component for students to verify their data before 
-collecting their Student Registration Card (KRS).
-ElevatedButton: Provides strong visual emphasis for the main navigation (moving to the KRS screen).
-
-2. Why did you arrange them that way?
-I used a Column layout wrapped in Center.
-I used a column with the content centered, which will start with the student ID.
-Using mainAxisAlignment: MainAxisAlignment.center ensures that the content doesn't look 
-"empty" because it's centered on the screen.
-
-3. How might this screen evolve in a real KRS system?
-Dynamic Data Integration: Where the screen will be expandable to retrieve native data 
-from an API or database based on the logged-in user, rather than static text.
-Academic Information: Add additional information such as GPA, current semester and grades 
-from semester 1 to current semester.
-
-
-1. The hardest part this week: Centering the layout and understanding the flow of transitions between multiple screen files.
-2. Errors encountered: A syntax error when writing ElevatedButton and a widget that initially got stuck in the top-left corner.
-3. How I fixed it: Using the Center widget and mainAxisAlignment: MainAxisAlignment.center, and carefully tidying up the parentheses in the code.
-4. Remaining question: How do I automatically transfer student ID data from one screen to another?
